@@ -116,3 +116,8 @@ C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\obj\Debug\net10.0\ref\Task
 C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Npgsql.dll
+C:\Users\dev\Desktop\task flow\backend\TaskFlow.Tests\bin\Debug\net10.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
