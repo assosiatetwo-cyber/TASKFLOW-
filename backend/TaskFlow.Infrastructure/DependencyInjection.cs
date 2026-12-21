@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using TaskFlow.Infrastructure.Identity;
 using TaskFlow.Infrastructure.Persistence;
 
 namespace TaskFlow.Infrastructure;
@@ -12,6 +14,19 @@ public static class DependencyInjection
     {
         services.AddDbContext<TaskFlowDbContext>(options =>
             options.UseNpgsql(connectionString));
+
+        services
+            .AddIdentityCore<ApplicationUser>(options =>
+            {
+                options.Password.RequiredLength = 12;
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireNonAlphanumeric = true;
+                options.User.RequireUniqueEmail = true;
+            })
+            .AddRoles<IdentityRole<Guid>>()
+            .AddEntityFrameworkStores<TaskFlowDbContext>();
 
         return services;
     }
