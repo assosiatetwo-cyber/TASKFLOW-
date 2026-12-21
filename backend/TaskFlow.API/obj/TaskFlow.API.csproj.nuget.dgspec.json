@@ -1240,6 +1240,10 @@
               "target": "Package",
               "version": "[10.0.16, )"
             },
+            "Microsoft.Bcl.Cryptography": {
+              "target": "Package",
+              "version": "[10.0.16, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[10.0.16, )"
@@ -1247,6 +1251,10 @@
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[10.0.0, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[8.25.0, )"
             }
           },
           "imports": [

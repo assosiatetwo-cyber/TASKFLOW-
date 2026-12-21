@@ -1,12 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "SRL/Y6uD+aE=",
+  "dgSpecHash": "2oI82001gUU=",
   "success": true,
   "projectFilePath": "C:\\Users\\dev\\Desktop\\task flow\\backend\\TaskFlow.Infrastructure\\TaskFlow.Infrastructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\10.0.16\\microsoft.aspnetcore.cryptography.internal.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\10.0.16\\microsoft.aspnetcore.cryptography.keyderivation.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.16\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.16.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.16\\microsoft.bcl.cryptography.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.16\\microsoft.entityframeworkcore.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.16\\microsoft.entityframeworkcore.abstractions.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.16\\microsoft.entityframeworkcore.analyzers.10.0.16.nupkg.sha512",
@@ -27,8 +28,13 @@
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.extensions.options\\10.0.16\\microsoft.extensions.options.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\10.0.16\\microsoft.extensions.options.configurationextensions.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.16\\microsoft.extensions.primitives.10.0.16.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.25.0\\microsoft.identitymodel.abstractions.8.25.0.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\8.25.0\\microsoft.identitymodel.jsonwebtokens.8.25.0.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\microsoft.identitymodel.logging\\8.25.0\\microsoft.identitymodel.logging.8.25.0.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\microsoft.identitymodel.tokens\\8.25.0\\microsoft.identitymodel.tokens.8.25.0.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\npgsql\\10.0.0\\npgsql.10.0.0.nupkg.sha512",
-    "C:\\Users\\dev\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\10.0.0\\npgsql.entityframeworkcore.postgresql.10.0.0.nupkg.sha512"
+    "C:\\Users\\dev\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\10.0.0\\npgsql.entityframeworkcore.postgresql.10.0.0.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.25.0\\system.identitymodel.tokens.jwt.8.25.0.nupkg.sha512"
   ],
   "logs": []
 }

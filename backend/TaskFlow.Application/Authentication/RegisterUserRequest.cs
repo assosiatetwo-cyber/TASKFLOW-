@@ -37,3 +37,39 @@ public sealed record RegistrationResult(
     public static RegistrationResult Failure(IEnumerable<string> errors) =>
         new(null, errors.ToArray());
 }
+
+/// <summary>Authenticates a TaskFlow account.</summary>
+public sealed record LoginRequest
+{
+    [Required]
+    [EmailAddress]
+    [MaxLength(256)]
+    public required string Email { get; init; }
+
+    [Required]
+    [MaxLength(128)]
+    public required string Password { get; init; }
+}
+
+/// <summary>Describes the result of a login attempt.</summary>
+public sealed record LoginResult
+{
+    public string? AccessToken { get; init; }
+    public DateTimeOffset? ExpiresAt { get; init; }
+    public string? Error { get; init; }
+
+    public bool Succeeded => AccessToken is not null;
+
+    public static LoginResult Success(string accessToken, DateTimeOffset expiresAt) =>
+        new()
+        {
+            AccessToken = accessToken,
+            ExpiresAt = expiresAt
+        };
+
+    public static LoginResult Failure(string error) =>
+        new()
+        {
+            Error = error
+        };
+}

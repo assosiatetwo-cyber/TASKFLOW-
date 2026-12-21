@@ -5,4 +5,8 @@ public interface IIdentityService
     Task<RegistrationResult> RegisterAsync(
         RegisterUserRequest request,
         CancellationToken cancellationToken = default);
+
+    Task<LoginResult> LoginAsync(
+        LoginRequest request,
+        CancellationToken cancellationToken = default);
 }
