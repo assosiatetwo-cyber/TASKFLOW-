@@ -15,10 +15,12 @@ Completed:
 - Initial Organizations database migration
 - Swagger and OpenAPI documentation
 - ASP.NET Core user-secrets configuration
+- ASP.NET Core Identity user persistence
+- Account registration endpoint
 
 Planned:
 
-- Authentication and JWT refresh tokens
+- Login and JWT refresh tokens
 - Organizations and role-based authorization
 - Teams and projects
 - Tasks, subtasks, comments, and activity history
