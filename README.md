@@ -23,9 +23,11 @@ Completed:
 - JWT refresh tokens
 - Refresh-token rotation
 - Secure refresh-token storage and logout revocation
+- Organization creation and membership
+- Organization-scoped tenant isolation
 
 Planned:
-- Organizations and role-based authorization
+- Role-based authorization
 - Teams and projects
 - Tasks, subtasks, comments, and activity history
 - Kanban board and real-time updates

@@ -2,7 +2,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using TaskFlow.Application.Authentication;
+using TaskFlow.Application.Organizations;
 using TaskFlow.Infrastructure.Identity;
+using TaskFlow.Infrastructure.Organizations;
 using TaskFlow.Infrastructure.Persistence;
 
 namespace TaskFlow.Infrastructure;
@@ -30,6 +32,7 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<TaskFlowDbContext>();
 
         services.AddScoped<IIdentityService, IdentityService>();
+        services.AddScoped<IOrganizationService, OrganizationService>();
 
         return services;
     }
