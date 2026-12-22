@@ -14,6 +14,7 @@ public sealed class TaskFlowDbContext : IdentityDbContext<ApplicationUser, Ident
     }
 
     public DbSet<Organization> Organizations => Set<Organization>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

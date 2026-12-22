@@ -20,10 +20,11 @@ Completed:
 - Login endpoint
 - JWT access-token issuance
 - Bearer authentication
+- JWT refresh tokens
+- Refresh-token rotation
+- Secure refresh-token storage and logout revocation
 
 Planned:
-
-- JWT refresh tokens
 - Organizations and role-based authorization
 - Teams and projects
 - Tasks, subtasks, comments, and activity history

@@ -9,4 +9,12 @@ public interface IIdentityService
     Task<LoginResult> LoginAsync(
         LoginRequest request,
         CancellationToken cancellationToken = default);
+
+    Task<AuthTokensResult> RefreshAsync(
+        string refreshToken,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> LogoutAsync(
+        string refreshToken,
+        CancellationToken cancellationToken = default);
 }
