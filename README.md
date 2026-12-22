@@ -27,8 +27,10 @@ Completed:
 - Organization-scoped tenant isolation
 - Organization invitations
 - Organization member management
+- Team creation and organization-scoped team listing
 
 Planned:
+- Team member assignment
 - Role-based authorization
 - Teams and projects
 - Tasks, subtasks, comments, and activity history

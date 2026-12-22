@@ -3,8 +3,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using TaskFlow.Application.Authentication;
 using TaskFlow.Application.Organizations;
+using TaskFlow.Application.Teams;
 using TaskFlow.Infrastructure.Identity;
 using TaskFlow.Infrastructure.Organizations;
+using TaskFlow.Infrastructure.Teams;
 using TaskFlow.Infrastructure.Persistence;
 
 namespace TaskFlow.Infrastructure;
@@ -33,6 +35,7 @@ public static class DependencyInjection
 
         services.AddScoped<IIdentityService, IdentityService>();
         services.AddScoped<IOrganizationService, OrganizationService>();
+        services.AddScoped<ITeamService, TeamService>();
 
         return services;
     }
