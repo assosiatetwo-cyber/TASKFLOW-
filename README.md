@@ -25,6 +25,8 @@ Completed:
 - Secure refresh-token storage and logout revocation
 - Organization creation and membership
 - Organization-scoped tenant isolation
+- Organization invitations
+- Organization member management
 
 Planned:
 - Role-based authorization

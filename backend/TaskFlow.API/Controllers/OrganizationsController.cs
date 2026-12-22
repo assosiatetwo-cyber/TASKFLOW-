@@ -72,6 +72,137 @@ public sealed class OrganizationsController : ControllerBase
         return organization is null ? NotFound() : Ok(organization);
     }
 
+    /// <summary>Invites a user to join this organization.</summary>
+    [HttpPost("{organizationId:guid}/invitations")]
+    [ProducesResponseType(typeof(OrganizationInvitationResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<OrganizationInvitationResponse>> InviteMember(
+        Guid organizationId,
+        [FromBody] InviteOrganizationMemberRequest request,
+        CancellationToken cancellationToken)
+    {
+        var invitation = await _organizationService.InviteMemberAsync(
+            organizationId,
+            GetUserId(),
+            request,
+            cancellationToken);
+
+        if (invitation is null)
+        {
+            var member = await _organizationService.GetByIdAsync(
+                organizationId,
+                GetUserId(),
+                cancellationToken);
+
+            return member is null || member.Role != TaskFlow.Domain.Organizations.OrganizationRole.OrganizationAdmin
+                ? Forbid()
+                : Conflict();
+        }
+
+        return Created($"api/organizations/{organizationId}/invitations/{invitation.Id}", invitation);
+    }
+
+    /// <summary>Accepts an organization invitation for the current user.</summary>
+    [HttpPost("invitations/{invitationId:guid}/accept")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> AcceptInvitation(
+        Guid invitationId,
+        CancellationToken cancellationToken)
+    {
+        var email = User.FindFirstValue(ClaimTypes.Email)
+            ?? User.FindFirstValue("email");
+
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            return Unauthorized();
+        }
+
+        var accepted = await _organizationService.AcceptInvitationAsync(
+            invitationId,
+            GetUserId(),
+            email,
+            cancellationToken);
+
+        return accepted ? NoContent() : NotFound();
+    }
+
+    /// <summary>Revokes a pending organization invitation.</summary>
+    [HttpPost("{organizationId:guid}/invitations/{invitationId:guid}/revoke")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RevokeInvitation(
+        Guid organizationId,
+        Guid invitationId,
+        CancellationToken cancellationToken)
+    {
+        var revoked = await _organizationService.RevokeInvitationAsync(
+            organizationId,
+            GetUserId(),
+            invitationId,
+            cancellationToken);
+
+        return revoked ? NoContent() : NotFound();
+    }
+
+    /// <summary>Lists members of an organization.</summary>
+    [HttpGet("{organizationId:guid}/members")]
+    [ProducesResponseType(typeof(IReadOnlyCollection<OrganizationMemberResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<IReadOnlyCollection<OrganizationMemberResponse>>> GetMembers(
+        Guid organizationId,
+        CancellationToken cancellationToken)
+    {
+        var members = await _organizationService.GetMembersAsync(
+            organizationId,
+            GetUserId(),
+            cancellationToken);
+
+        return members.Count == 0 ? NotFound() : Ok(members);
+    }
+
+    /// <summary>Changes an organization member role.</summary>
+    [HttpPut("{organizationId:guid}/members/{memberUserId:guid}/role")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<IActionResult> ChangeMemberRole(
+        Guid organizationId,
+        Guid memberUserId,
+        [FromBody] ChangeOrganizationMemberRoleRequest request,
+        CancellationToken cancellationToken)
+    {
+        var changed = await _organizationService.ChangeMemberRoleAsync(
+            organizationId,
+            GetUserId(),
+            memberUserId,
+            request.Role,
+            cancellationToken);
+
+        return changed ? NoContent() : NotFound();
+    }
+
+    /// <summary>Removes a member from an organization.</summary>
+    [HttpDelete("{organizationId:guid}/members/{memberUserId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<IActionResult> RemoveMember(
+        Guid organizationId,
+        Guid memberUserId,
+        CancellationToken cancellationToken)
+    {
+        var removed = await _organizationService.RemoveMemberAsync(
+            organizationId,
+            GetUserId(),
+            memberUserId,
+            cancellationToken);
+
+        return removed ? NoContent() : NotFound();
+    }
+
     private Guid GetUserId()
     {
         var value = User.FindFirstValue(ClaimTypes.NameIdentifier)
