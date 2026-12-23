@@ -76,6 +76,66 @@ public sealed class TeamsController : ControllerBase
         return team is null ? NotFound() : Ok(team);
     }
 
+    /// <summary>Lists users assigned to a team.</summary>
+    [HttpGet("{teamId:guid}/members")]
+    [ProducesResponseType(typeof(IReadOnlyCollection<TeamMemberResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<IReadOnlyCollection<TeamMemberResponse>>> GetMembers(
+        Guid organizationId,
+        Guid teamId,
+        CancellationToken cancellationToken)
+    {
+        var members = await _teamService.GetMembersAsync(
+            organizationId,
+            teamId,
+            GetUserId(),
+            cancellationToken);
+
+        return members.Count == 0 ? NotFound() : Ok(members);
+    }
+
+    /// <summary>Adds an organization member to a team.</summary>
+    [HttpPost("{teamId:guid}/members/{memberUserId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> AddMember(
+        Guid organizationId,
+        Guid teamId,
+        Guid memberUserId,
+        CancellationToken cancellationToken)
+    {
+        var added = await _teamService.AddMemberAsync(
+            organizationId,
+            teamId,
+            GetUserId(),
+            memberUserId,
+            cancellationToken);
+
+        return added ? NoContent() : NotFound();
+    }
+
+    /// <summary>Removes a member from a team.</summary>
+    [HttpDelete("{teamId:guid}/members/{memberUserId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RemoveMember(
+        Guid organizationId,
+        Guid teamId,
+        Guid memberUserId,
+        CancellationToken cancellationToken)
+    {
+        var removed = await _teamService.RemoveMemberAsync(
+            organizationId,
+            teamId,
+            GetUserId(),
+            memberUserId,
+            cancellationToken);
+
+        return removed ? NoContent() : NotFound();
+    }
+
     private Guid GetUserId()
     {
         var value = User.FindFirstValue(ClaimTypes.NameIdentifier)

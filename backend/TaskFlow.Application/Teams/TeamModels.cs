@@ -20,3 +20,8 @@ public sealed record TeamResponse(
     string Name,
     string? Description,
     DateTimeOffset CreatedAt);
+
+/// <summary>Represents a member assigned to a team.</summary>
+public sealed record TeamMemberResponse(
+    Guid UserId,
+    DateTimeOffset JoinedAt);
