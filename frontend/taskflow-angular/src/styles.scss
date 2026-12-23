@@ -1,0 +1,43 @@
+@use "tailwindcss";
+
+:root {
+  --tf-bg: #f4f6f8;
+  --tf-panel: #ffffff;
+  --tf-sidebar: #17212b;
+  --tf-sidebar-muted: #9ba8b4;
+  --tf-text: #1d2733;
+  --tf-muted: #65717f;
+  --tf-line: #dde3e8;
+  --tf-primary: #2563eb;
+  --tf-primary-soft: #edf4ff;
+  --tf-success: #18864b;
+  --tf-warning: #b45309;
+  --tf-danger: #c52f3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--tf-text);
+  background:
+    linear-gradient(rgba(37, 99, 235, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.025) 1px, transparent 1px),
+    var(--tf-bg);
+  background-size: 24px 24px;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}

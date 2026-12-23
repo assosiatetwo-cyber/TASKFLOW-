@@ -1,0 +1,3 @@
+import { Component } from '@angular/core';
+@Component({ selector: 'app-organizations', template: `<section class="mx-auto max-w-[1440px] px-6 py-6"><header class="flex items-center justify-between"><div><p class="text-sm text-[var(--tf-muted)]">Workspace administration</p><h1 class="mt-1 text-2xl font-semibold">Organizations</h1></div><button class="h-10 rounded-md bg-[var(--tf-primary)] px-4 text-sm font-semibold text-white">New organization</button></header><div class="mt-6 rounded-lg border border-[var(--tf-line)] bg-white p-8 text-sm text-[var(--tf-muted)]">Organization management is ready for API integration.</div></section>` })
+export class Organizations {}

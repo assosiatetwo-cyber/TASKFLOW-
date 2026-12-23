@@ -42,11 +42,15 @@ Completed:
 - Task filtering, sorting, and pagination
 - Centralized problem-details exception handling
 - Authenticated SignalR notifications hub
+- Angular 22 standalone application
+- Tailwind CSS and Angular Material foundation
+- Feature-based Angular routing structure
+- Authentication HTTP interceptor and route guard
+- Responsive dashboard application shell
 
 Planned:
 - Role-based authorization
 - Kanban board and real-time updates
-- Angular application
 - Unit, integration, and security tests
 
 ## Technology Stack
