@@ -1,7 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using TaskFlow.Domain.Notifications;
 using TaskFlow.Domain.Organizations;
+using TaskFlow.Domain.Projects;
+using TaskFlow.Domain.Tasks;
 using TaskFlow.Domain.Teams;
 using TaskFlow.Infrastructure.Identity;
 
@@ -20,6 +23,13 @@ public sealed class TaskFlowDbContext : IdentityDbContext<ApplicationUser, Ident
     public DbSet<OrganizationInvitation> OrganizationInvitations => Set<OrganizationInvitation>();
     public DbSet<Team> Teams => Set<Team>();
     public DbSet<TeamMember> TeamMembers => Set<TeamMember>();
+    public DbSet<Project> Projects => Set<Project>();
+    public DbSet<ProjectMember> ProjectMembers => Set<ProjectMember>();
+    public DbSet<TaskItem> Tasks => Set<TaskItem>();
+    public DbSet<Subtask> Subtasks => Set<Subtask>();
+    public DbSet<TaskComment> TaskComments => Set<TaskComment>();
+    public DbSet<TaskActivity> TaskActivities => Set<TaskActivity>();
+    public DbSet<Notification> Notifications => Set<Notification>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

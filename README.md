@@ -29,11 +29,18 @@ Completed:
 - Organization member management
 - Team creation and organization-scoped team listing
 - Team member assignment and removal
+- Project creation, update, listing, and archive/restore
+- Project member management
+- Task CRUD and status changes
+- Task priority, assignee, due date, and Kanban position fields
+- Subtasks with completion and ordering
+- Task comments
+- Task activity history
+- In-app notifications and unread counts
+- Task assignment and comment notification hooks
 
 Planned:
 - Role-based authorization
-- Teams and projects
-- Tasks, subtasks, comments, and activity history
 - Kanban board and real-time updates
 - Angular application
 - Unit, integration, and security tests
