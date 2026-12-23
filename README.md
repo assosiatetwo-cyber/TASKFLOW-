@@ -47,10 +47,15 @@ Completed:
 - Feature-based Angular routing structure
 - Authentication HTTP interceptor and route guard
 - Responsive dashboard application shell
+- API-backed organizations and projects views
+- API-backed tasks and Kanban views
+- Angular CDK Kanban drag and drop
+- Persistent task status and position changes
+- Kanban task detail panel
 
 Planned:
 - Role-based authorization
-- Kanban board and real-time updates
+- Real-time SignalR updates
 - Unit, integration, and security tests
 
 ## Technology Stack
