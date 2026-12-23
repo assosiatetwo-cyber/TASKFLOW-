@@ -1,3 +1,5 @@
+using TaskFlow.Application.Common;
+
 namespace TaskFlow.Application.Tasks;
 
 public interface ITaskService
@@ -7,6 +9,13 @@ public interface ITaskService
         Guid projectId,
         Guid userId,
         CreateTaskRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<PagedResponse<TaskResponse>> GetPagedAsync(
+        Guid organizationId,
+        Guid projectId,
+        Guid userId,
+        TaskQuery query,
         CancellationToken cancellationToken = default);
 
     Task<IReadOnlyCollection<TaskResponse>> GetForProjectAsync(

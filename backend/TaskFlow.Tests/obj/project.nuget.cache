@@ -1,10 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "hTjUjpqhARE=",
+  "dgSpecHash": "sF/7OxbclSI=",
   "success": true,
   "projectFilePath": "C:\\Users\\dev\\Desktop\\task flow\\backend\\TaskFlow.Tests\\TaskFlow.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\dev\\.nuget\\packages\\coverlet.collector\\6.0.4\\coverlet.collector.6.0.4.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.16\\microsoft.aspnetcore.authentication.jwtbearer.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\10.0.16\\microsoft.aspnetcore.cryptography.internal.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\10.0.16\\microsoft.aspnetcore.cryptography.keyderivation.10.0.16.nupkg.sha512",

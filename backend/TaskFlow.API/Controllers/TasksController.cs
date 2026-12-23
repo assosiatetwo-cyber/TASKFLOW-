@@ -1,6 +1,8 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using TaskFlow.Application.Common;
 using TaskFlow.Application.Tasks;
 
 namespace TaskFlow.API.Controllers;
@@ -11,10 +13,14 @@ namespace TaskFlow.API.Controllers;
 public sealed class TasksController : ControllerBase
 {
     private readonly ITaskService _taskService;
+    private readonly IValidator<TaskQuery> _taskQueryValidator;
 
-    public TasksController(ITaskService taskService)
+    public TasksController(
+        ITaskService taskService,
+        IValidator<TaskQuery> taskQueryValidator)
     {
         _taskService = taskService;
+        _taskQueryValidator = taskQueryValidator;
     }
 
     [HttpPost]
@@ -33,6 +39,36 @@ public sealed class TasksController : ControllerBase
     {
         var tasks = await _taskService.GetForProjectAsync(organizationId, projectId, GetUserId(), cancellationToken);
         return tasks.Count == 0 ? NotFound() : Ok(tasks);
+    }
+
+    [HttpGet("search")]
+    [ProducesResponseType(typeof(PagedResponse<TaskResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<PagedResponse<TaskResponse>>> Search(
+        Guid organizationId,
+        Guid projectId,
+        [FromQuery] TaskQuery query,
+        CancellationToken cancellationToken)
+    {
+        var validation = await _taskQueryValidator.ValidateAsync(query, cancellationToken);
+        if (!validation.IsValid)
+        {
+            foreach (var error in validation.Errors)
+            {
+                ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+            }
+
+            return ValidationProblem(ModelState);
+        }
+
+        var result = await _taskService.GetPagedAsync(
+            organizationId,
+            projectId,
+            GetUserId(),
+            query,
+            cancellationToken);
+
+        return Ok(result);
     }
 
     [HttpGet("{taskId:guid}")]

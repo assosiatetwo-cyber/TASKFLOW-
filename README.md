@@ -38,6 +38,10 @@ Completed:
 - Task activity history
 - In-app notifications and unread counts
 - Task assignment and comment notification hooks
+- FluentValidation and task search validation
+- Task filtering, sorting, and pagination
+- Centralized problem-details exception handling
+- Authenticated SignalR notifications hub
 
 Planned:
 - Role-based authorization

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using TaskFlow.Application.Common;
 using TaskFlow.Application.Tasks;
 using TaskFlow.Domain.Notifications;
 using TaskFlow.Domain.Organizations;
@@ -40,6 +41,101 @@ public sealed class TaskService : ITaskService
 
         await _dbContext.SaveChangesAsync(cancellationToken);
         return ToResponse(task);
+    }
+
+    public async Task<PagedResponse<TaskResponse>> GetPagedAsync(
+        Guid organizationId,
+        Guid projectId,
+        Guid userId,
+        TaskQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        if (!await CanReadProjectAsync(organizationId, projectId, userId, cancellationToken))
+        {
+            return new PagedResponse<TaskResponse>(
+                Array.Empty<TaskResponse>(),
+                query.Page,
+                query.PageSize,
+                0,
+                0);
+        }
+
+        var tasks = _dbContext.Tasks
+            .AsNoTracking()
+            .Where(task => task.OrganizationId == organizationId && task.ProjectId == projectId);
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var search = query.Search.Trim();
+            tasks = tasks.Where(task =>
+                task.Title.Contains(search)
+                || (task.Description != null && task.Description.Contains(search)));
+        }
+
+        if (query.Status is { } status)
+        {
+            tasks = tasks.Where(task => task.Status == status);
+        }
+
+        if (query.Priority is { } priority)
+        {
+            tasks = tasks.Where(task => task.Priority == priority);
+        }
+
+        if (query.AssigneeUserId is { } assigneeUserId)
+        {
+            tasks = tasks.Where(task => task.AssigneeUserId == assigneeUserId);
+        }
+
+        if (query.DueBefore is { } dueBefore)
+        {
+            tasks = tasks.Where(task => task.DueDate != null && task.DueDate <= dueBefore);
+        }
+
+        var totalCount = await tasks.CountAsync(cancellationToken);
+
+        tasks = (query.SortBy.ToLowerInvariant(), query.SortDirection.ToLowerInvariant()) switch
+        {
+            ("title", "asc") => tasks.OrderBy(task => task.Title),
+            ("title", _) => tasks.OrderByDescending(task => task.Title),
+            ("dueDate", "asc") => tasks.OrderBy(task => task.DueDate),
+            ("dueDate", _) => tasks.OrderByDescending(task => task.DueDate),
+            ("priority", "asc") => tasks.OrderBy(task => task.Priority),
+            ("priority", _) => tasks.OrderByDescending(task => task.Priority),
+            ("status", "asc") => tasks.OrderBy(task => task.Status),
+            ("status", _) => tasks.OrderByDescending(task => task.Status),
+            ("updatedAt", "asc") => tasks.OrderBy(task => task.UpdatedAt),
+            ("updatedAt", _) => tasks.OrderByDescending(task => task.UpdatedAt),
+            (_, "asc") => tasks.OrderBy(task => task.CreatedAt),
+            _ => tasks.OrderByDescending(task => task.CreatedAt)
+        };
+
+        var items = await tasks
+            .Skip((query.Page - 1) * query.PageSize)
+            .Take(query.PageSize)
+            .Select(task => new TaskResponse(
+                task.Id,
+                task.OrganizationId,
+                task.ProjectId,
+                task.AssigneeUserId,
+                task.Title,
+                task.Description,
+                task.Priority,
+                task.Status,
+                task.DueDate,
+                task.Position,
+                task.CreatedAt,
+                task.UpdatedAt))
+            .ToListAsync(cancellationToken);
+
+        var totalPages = (int)Math.Ceiling(totalCount / (double)query.PageSize);
+
+        return new PagedResponse<TaskResponse>(
+            items,
+            query.Page,
+            query.PageSize,
+            totalCount,
+            totalPages);
     }
 
     public async Task<IReadOnlyCollection<TaskResponse>> GetForProjectAsync(Guid organizationId, Guid projectId, Guid userId, CancellationToken cancellationToken = default)

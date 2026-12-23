@@ -1,9 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "Aucppeu2UW4=",
+  "dgSpecHash": "lUSsIpVACdA=",
   "success": true,
   "projectFilePath": "C:\\Users\\dev\\Desktop\\task flow\\backend\\TaskFlow.API\\TaskFlow.API.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\dev\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "C:\\Users\\dev\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.16\\microsoft.aspnetcore.authentication.jwtbearer.10.0.16.nupkg.sha512",
     "C:\\Users\\dev\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.16\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.16.nupkg.sha512",
